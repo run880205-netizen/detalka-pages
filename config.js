@@ -1,4 +1,2 @@
-// Fill in only after the account deletion Edge Function is deployed and reviewed.
-// Never put a Supabase secret or service-role key in this public file.
-window.DETALKA_CONFIG = Object.freeze({ deletionRequestUrl: "" });
-
+// Public function URL only. Never place a Supabase secret or service-role key here.
+window.DETALKA_CONFIG = Object.freeze({ deletionRequestUrl: "https://bdamlytmdlkoybfvihkn.supabase.co/functions/v1/account-deletion-request" });
