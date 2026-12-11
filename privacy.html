@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Політика конфіденційності Android-застосунку Деталька.">
+  <title>Політика конфіденційності — Деталька</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-page="privacy">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Деталька"><span class="brand-mark">д</span><span>деталька<span class="brand-dot">.</span></span></a>
+    <nav class="site-links" aria-label="Site navigation"><a href="index.html" data-i18n="navDelete">Видалення акаунта</a><a class="current" href="privacy.html" data-i18n="navPrivacy">Конфіденційність</a></nav>
+    <nav class="language" aria-label="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></nav>
+  </header>
+  <main class="shell policy-page" id="top">
+    <section class="policy-hero"><p class="eyebrow" data-i18n="policyEyebrow">ПРОЗОРО ПРО ДАНІ</p><h1 data-i18n="policyTitle">Політика конфіденційності</h1><p class="lead" data-i18n="policyLead">Цей документ описує дані, які використовує Android-застосунок «Деталька», і те, як вони пов’язані з роботою магазину та замовлень.</p><p class="policy-date" data-i18n="policyUpdated">Опис за перевіреним вихідним кодом. Дата набрання чинності не встановлена.</p></section>
+    <nav class="policy-toc" aria-label="Contents"><a href="#operator" data-i18n="policyNavOperator">Оператор і звернення</a><a href="#data" data-i18n="policyNavData">Які дані</a><a href="#use" data-i18n="policyNavUse">Для чого</a><a href="#sharing" data-i18n="policyNavSharing">Одержувачі</a><a href="#storage" data-i18n="policyNavStorage">Зберігання та безпека</a><a href="#rights" data-i18n="policyNavRights">Права та видалення</a></nav>
+    <article class="policy-content">
+      <section id="operator"><h2 data-i18n="policyOperatorTitle">Хто відповідає та як звернутися</h2><p data-i18n="policyOperator">У вихідних матеріалах застосунку не зазначено юридичне найменування оператора або публічну поштову адресу. Для звернення щодо персональних даних чи видалення акаунта використовуйте форму; отримання підтверджується лише після фактичного збереження заявки.</p><p><a href="index.html?type=privacy#request" data-i18n="policyContactLink">Перейти до форми звернення</a></p></section>
+      <section id="data"><h2 data-i18n="policyDataTitle">Які дані використовуються</h2><ul><li data-i18n="policyDataAccount">Акаунт: адреса email, технічний ідентифікатор облікового запису та дані сесії, потрібні для входу. Пароль вводиться для автентифікації акаунта.</li><li data-i18n="policyDataCustomer">Оформлення замовлення: ім’я, номер телефону, населений пункт, обране відділення або поштомат і коментар, якщо він наданий покупцем.</li><li data-i18n="policyDataOrder">Замовлення: номер і дата, склад товарів, кількість, ціна, сума, статуси, службові відомості обробки та номер відправлення, якщо він внесений.</li><li data-i18n="policyDataRequest">Звернення на цій сторінці: email, тема, необов’язковий текст і час створення заявки.</li></ul></section>
+      <section id="use"><h2 data-i18n="policyUseTitle">Для чого потрібні дані</h2><p data-i18n="policyUse">Email і сесія використовуються для реєстрації, входу, відновлення пароля та доступу до акаунта. Дані покупця й доставки потрібні магазину, щоб прийняти, підтвердити, зібрати та доставити замовлення, зв’язатися з покупцем і повідомляти про статус. Текст звернення потрібен для перевірки та розгляду запиту.</p></section>
+      <section id="sharing"><h2 data-i18n="policySharingTitle">Кому передаються дані</h2><ul><li data-i18n="policySupabase">Supabase надає обробку автентифікації, бази даних і серверних запитів. В акаунті зберігається email; магазин зберігає окремі записи покупців і замовлень.</li><li data-i18n="policyNova">Nova Poshta API використовується для пошуку та перевірки населених пунктів і точок доставки. Код передає службі поштові довідкові запити про місто/відділення; у перевіреному потоці оформлення немає створення накладної або передачі службі імені й телефону покупця.</li><li data-i18n="policyTelegram">Telegram отримує повідомлення магазину про замовлення: номер, товари, ім’я, телефон, адресу доставки та коментар, якщо він є.</li><li data-i18n="policyTurbo">TurboSMS отримує номер телефону та текст повідомлення для підтвердження замовлення, зміни його статусу або відправлення номера накладної.</li></ul></section>
+      <section id="storage"><h2 data-i18n="policyStorageTitle">Зберігання та захист</h2><p data-i18n="policyStorage">Записи акаунтів зберігаються в системі автентифікації, а замовлення та дані доставки — в магазинній базі окремо від акаунтів. Android і серверні функції звертаються до цих систем через захищені HTTPS-з’єднання. У вихідному коді немає встановленого строку зберігання замовлень, заявок або деталізованої політики резервних копій; власник має затвердити ці строки окремо.</p></section>
+      <section id="rights"><h2 data-i18n="policyRightsTitle">Ваші права та видалення</h2><p data-i18n="policyRights">Ви можете надіслати запит щодо своїх даних через сайт. Запити перевіряються вручну. Введений email сам по собі не підтверджує право на акаунт, і акаунт не видаляється лише за цією адресою.</p><p><a href="index.html?type=privacy#request" data-i18n="policyRequestLink">Перейти до форми звернення</a></p><p data-i18n="policyOrders">Поточна схема не пов’язує акаунт входу з записами покупця або замовленнями. Тому видалення акаунта не видаляє історію реальних замовлень та контактно-доставочні поля автоматично. Код не визначає, які дані після виконання замовлення необхідно залишити за законом і на який строк; до затвердження цього порядку сторінка не обіцяє автоматичне видалення таких полів.</p><p data-i18n="policyLimit">Публічні реквізити оператора, адреса для письмових звернень і строки обробки запитів відсутні у перевірених вихідниках; вони мають бути надані власником до повноцінного публічного запуску.</p></section>
+    </article>
+  </main>
+  <footer class="shell footer"><a class="brand" href="index.html"><span class="brand-mark">д</span><span>деталька<span class="brand-dot">.</span></span></a><p data-i18n="footerText">Інформація для користувачів Android-застосунку «Деталька».</p><a href="index.html" data-i18n="footerDelete">Видалення акаунта</a></footer>
+</body>
+</html>
+
