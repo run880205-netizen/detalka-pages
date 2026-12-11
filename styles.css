@@ -198,3 +198,6 @@ a { color: inherit; }
   .request-card form > button { width: 100%; }
 }
 
+
+
+[data-legal-lang][hidden] { display: none !important; }
