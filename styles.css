@@ -188,6 +188,9 @@ a { color: inherit; }
   .request-card { padding: 24px 19px; }
   .policy-hero { padding-top: 45px; }
 }
+@media (max-width: 350px) {
+  .site-links { flex-wrap: wrap; }
+}
 @media (max-width: 480px) {
   .site-links { gap: 2px; }
   .site-links a { padding-inline: 8px; }
