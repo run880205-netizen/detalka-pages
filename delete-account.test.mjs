@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { deleteAccountWithCredentials } from "./delete-account.mjs";
 
 const config = {
@@ -72,4 +73,22 @@ test("never creates an account or sends an email confirmation link", async () =>
     return calls === 1 ? response(200, { access_token: "verified-access-token" }) : response(200, { deleted: true });
   } });
   assert.equal(calls, 2);
+});
+
+test("public page stays open without prior login and uses email plus password fields", async () => {
+  const page = await readFile(new URL("./index.html", import.meta.url), "utf8");
+  assert.match(page, /<body data-page="delete">/);
+  assert.match(page, /id="email"[^>]*type="email"/);
+  assert.match(page, /id="password"[^>]*type="password"[^>]*autocomplete="current-password"/);
+  assert.match(page, /Видалення акаунта Деталька|Delete your Detalka account/);
+});
+
+test("site deletion flow does not use email OTP or create a manual request", async () => {
+  const app = await readFile(new URL("./app.js", import.meta.url), "utf8");
+  const policy = await readFile(new URL("./privacy.html", import.meta.url), "utf8");
+  assert.match(app, /deleteAccountWithCredentials/);
+  assert.doesNotMatch(app, /\/auth\/v1\/otp/);
+  assert.doesNotMatch(policy, /одноразове посилання|одноразовая ссылка|one-time confirmation link/);
+  assert.match(policy, /лист із посиланням не надсилається/);
+  assert.match(policy, /no confirmation email link is sent/);
 });
