@@ -30,7 +30,7 @@ test("authenticates by password then requests immediate account deletion with th
   assert.match(calls[0].url, /\/auth\/v1\/token\?grant_type=password$/);
   assert.equal(JSON.parse(calls[0].options.body).password, config.password);
   assert.equal(calls[1].options.headers.Authorization, "Bearer verified-access-token");
-  assert.equal(JSON.parse(calls[1].options.body), "{}");
+  assert.deepEqual(JSON.parse(calls[1].options.body), {});
   assert.equal(calls.length, 2);
 });
 
