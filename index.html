@@ -8,7 +8,7 @@
   <title>Видалення акаунта — Деталька</title>
   <link rel="stylesheet" href="styles.css?v=account-deletion-flow">
   <script src="config.js"></script>
-  <script src="app.js?v=account-deletion-flow" defer></script>
+  <script type="module" src="app.js?v=account-deletion-password"></script>
 </head>
 <body data-page="delete">
   <header class="topbar">
@@ -20,14 +20,16 @@
     <div class="section-heading">
       <p class="eyebrow" data-i18n="deleteFormEyebrow">ВИДАЛЕННЯ АКАУНТА</p>
       <h1 data-i18n="deleteFormTitle">Видалення акаунта Деталька</h1>
-      <p data-i18n="deleteFormLead">Укажіть email акаунта. Ми надішлемо посилання, щоб підтвердити видалення.</p>
+      <p data-i18n="deleteFormLead">Укажіть email і пароль акаунта Деталька. Після натискання кнопки акаунт буде видалено одразу.</p>
     </div>
     <div class="request-card deletion-card">
       <form id="request-form" novalidate>
         <label for="email" data-i18n="emailLabel">Email акаунта</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+        <label for="password" data-i18n="passwordLabel">Пароль акаунта</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
         <button id="send-request" class="button button-primary" type="submit" data-i18n="deleteConfirmAction">Видалити акаунт</button>
-        <p class="field-hint" data-i18n="deletionWarning">Видалення не можна скасувати. Дізнайтеся в політиці конфіденційності, як обробляються записи замовлень.</p>
+        <p class="field-hint" data-i18n="deletionWarning">Дія незворотна. Акаунт буде видалено одразу; персональні дані в пов’язаних замовленнях буде знеособлено відповідно до політики конфіденційності.</p>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
       <a class="privacy-link" href="privacy.html" data-i18n="footerPrivacy">Політика конфіденційності</a>
