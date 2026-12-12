@@ -46,9 +46,14 @@ function setLanguage(language) {
   currentLanguage = language;
   localStorage.setItem("detalka-language", language);
   document.documentElement.lang = language;
-  document.title = page === "privacy" ? `${strings.policyTitle} — Деталька` : `${strings.navDelete} — Деталька`;
+  const pageTitle = page === "privacy" ? strings.policyTitle
+    : page === "offer" ? strings.navOffer
+      : strings.navDelete;
+  document.title = `${pageTitle} — Деталька`;
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = page === "privacy" ? strings.policyLead : strings.deleteFormLead;
+  if (description && page !== "offer") {
+    description.content = page === "privacy" ? strings.policyLead : strings.deleteFormLead;
+  }
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const value = strings[node.dataset.i18n];
     if (value) node.textContent = value;
