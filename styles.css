@@ -164,6 +164,13 @@ a { color: inherit; }
 .form-status[data-state="error"] { background: #fff0ed; color: #8d392f; }
 .form-status[data-state="success"] { background: #eaf5eb; color: #285936; }
 .policy-page { padding-bottom: 76px; }
+.deletion-page { max-width: 760px; min-height: calc(100vh - 220px); padding-top: 72px; }
+.deletion-page .section-heading { max-width: 700px; margin: 0 auto 28px; }
+.deletion-page .section-heading h1 { margin: 8px 0 12px; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; }
+.deletion-card { max-width: 700px; margin: 0 auto; }
+.deletion-card form > button { justify-self: stretch; width: 100%; }
+.deletion-card .form-status:empty { display: none; }
+.privacy-link { display: inline-block; margin-top: 16px; color: var(--muted); font-size: .88rem; }
 .policy-hero { max-width: 820px; padding: 68px 0 37px; }
 .policy-hero h1 { max-width: 750px; }
 .policy-date { color: #7a8179; font-size: .84rem; }

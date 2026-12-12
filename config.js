@@ -1,2 +1,5 @@
-// Public function URL only. Never place a Supabase secret or service-role key here.
-window.DETALKA_CONFIG = Object.freeze({ deletionRequestUrl: "https://bdamlytmdlkoybfvihkn.supabase.co/functions/v1/account-deletion-request" });
+window.DETALKA_CONFIG = Object.freeze({
+  supabaseUrl: "https://bdamlytmdlkoybfvihkn.supabase.co",
+  supabasePublishableKey: "sb_publishable_M9RosnF0vi7iD72dDlu0gw_0DXOYoF2",
+  deleteAccountUrl: "https://bdamlytmdlkoybfvihkn.supabase.co/functions/v1/delete-account"
+});

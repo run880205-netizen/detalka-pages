@@ -24,13 +24,24 @@ test('deletion page translation keys exist in Ukrainian, Russian, and English', 
   }
 });
 
-test('privacy policy explains app deletion, the manual website request, and retained orders in all languages', () => {
+test('public deletion page uses a single email field and neutral confirmation responses', () => {
+  assert.match(index, /<h1 data-i18n="deleteFormTitle">Видалення акаунта Деталька<\/h1>/);
+  assert.match(index, /<input id="email"[^>]*type="email"/);
+  assert.doesNotMatch(index, /<select\b|<textarea\b|request-type|id="message"/);
+  assert.doesNotMatch(index, /operator|оператор|ручн\w*|manual/i);
+  assert.match(app, /create_user:\s*false/);
+  assert.match(app, /deletionCheckEmail/);
+  assert.match(app, /Authorization:\s*`Bearer \$\{accessToken\}`/);
+  assert.match(app, /history\.replaceState\(null, "", location\.pathname\)/);
+});
+
+test('privacy policy describes confirmed deletion and anonymized retained order data in all languages', () => {
   const deletionSections = [...privacy.matchAll(/<section id="deletion">([\s\S]*?)<\/section>/g)].map((match) => match[1]);
   assert.equal(deletionSections.length, 3);
   for (const [index, section] of deletionSections.entries()) {
-    assert.match(section, /<h2>[^<]*(?:account|аккаунт|акаунт)[^<]*<\/h2>/i, `deletion heading ${index}`);
-    assert.match(section, /<a href="index\.html">/i, `website form ${index}`);
-    assert.match(section, /manual|вручну|вручную/i, `manual review ${index}`);
-    assert.match(section, /order history|истори[яю] заказ|історі[яю] замов/i, `retained orders ${index}`);
+    assert.match(section, /<h2>[^<]*(?:account|deletion|аккаунт|акаунт|видалення|удалени)[^<]*<\/h2>/i, `deletion heading ${index}`);
+    assert.match(section, /one-time|одноразов\w*|одноразов\w*/i, `confirmation link ${index}`);
+    assert.match(section, /anonymi[sz]|знеособлен|обезлич/i, `anonymized records ${index}`);
+    assert.match(section, /Telegram.*TurboSMS|TurboSMS.*Telegram/i, `third-party notifications ${index}`);
   }
 });
