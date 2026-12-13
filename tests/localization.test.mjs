@@ -2,13 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [app, index, privacy, offer, legal, styles] = await Promise.all([
+const [app, index, privacy, offer, legal, styles, deletion] = await Promise.all([
   readFile(new URL("../app.js", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../privacy.html", import.meta.url), "utf8"),
   readFile(new URL("../offer.html", import.meta.url), "utf8"),
   readFile(new URL("../legal.js", import.meta.url), "utf8"),
   readFile(new URL("../styles.css", import.meta.url), "utf8"),
+  readFile(new URL("../delete-account.mjs", import.meta.url), "utf8"),
 ]);
 
 const locales = Object.fromEntries(["uk", "ru", "en"].map((locale) => {
@@ -48,7 +49,7 @@ test("public deletion page uses one email field and explains the one-time confir
   assert.match(index, /deleteStepDone/);
   assert.match(index, /deletionWarning/);
   assert.match(app, /requestDeletionMagicLink/);
-  assert.match(app, /create_user:\s*false/);
+  assert.match(deletion, /create_user:\s*false/);
   assert.match(app, /deletionCheckEmail/);
   assert.match(app, /history\.replaceState\(null, "",/);
   assert.match(app, /Пароль на цій сторінці вводити не потрібно/);
@@ -80,7 +81,7 @@ test("privacy policy has seven structured sections per language with unique anch
     assert.match(block, /TLS 1\.2/);
     assert.match(block, /одноразов|one-time/i);
     assert.match(block, /знеособлен|обезлич|anonymi[sz]/i);
-    assert.match(block, /автоматичн|automatic/i);
+    assert.match(block, /автоматич|automatic/i);
   }
 });
 
@@ -92,7 +93,7 @@ test("privacy policy keeps the required operator, delivery, and store details", 
     assert.match(block, /Вінниця/);
     assert.match(block, /Нова Пошта|Новая Почта|Nova Poshta/);
     assert.match(block, /відділення|отделения|branch/);
-    assert.match(block, /поштомат|parcel locker/);
+    assert.match(block, /поштомат|почтомат|parcel locker/);
   }
 });
 
