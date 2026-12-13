@@ -76,7 +76,7 @@ test("administrator accounts remain protected by the server response", async () 
 
 test("public form contains only email, a delete action, and a short irreversible warning", async () => {
   const page = await readFile(new URL("./index.html", import.meta.url), "utf8");
-  assert.match(page, /<h1 data-i18n="deleteFormTitle"/);
+  assert.match(page, /<h1[^>]*data-i18n="deleteFormTitle"/);
   assert.match(page, /id="email"[^>]*type="email"/);
   assert.match(page, /id="send-request"[^>]*type="submit"/);
   assert.equal((page.match(/<input\b/g) || []).length, 1);
@@ -94,11 +94,11 @@ test("callback clears the access token from browser history and leaves no saved 
 
 test("privacy policy documents localized magic-link deletion and anonymized retained order data", async () => {
   const policy = await readFile(new URL("./privacy.html", import.meta.url), "utf8");
-  const sections = [...policy.matchAll(/<section id="deletion">([\s\S]*?)<\/section>/g)].map((match) => match[1]);
+  const sections = [...policy.matchAll(/<section[^>]*data-section="deletion"[^>]*>([\s\S]*?)<\/section>/g)].map((match) => match[1]);
   assert.equal(sections.length, 3);
   for (const section of sections) {
     assert.match(section, /one-time|одноразов/i);
     assert.match(section, /anonymi[sz]|знеособлен|обезлич/i);
   }
-  assert.doesNotMatch(policy, /no confirmation email link is sent/i);
+  assert.doesNotMatch(policy, /no confirmation email link is sent/i);\n  assert.doesNotMatch(policy, /deletion page accepts the account email and password/i);\n  assert.match(policy, /you do not enter a password on this page/i);
 });
