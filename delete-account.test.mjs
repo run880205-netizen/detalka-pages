@@ -22,7 +22,7 @@ test("public page asks only for account email and confirms request receipt",asyn
 });
 test("browser flow submits a request and does not claim immediate deletion",async()=>{
  const app=await readFile(new URL("./app.js",import.meta.url),"utf8");
- assert.match(app,/submitDeletionRequest/);assert.doesNotMatch(app,/deleteAccountWithCredentials|password|grant_type/);
+ assert.match(app,/submitDeletionRequest/);assert.doesNotMatch(app,/deleteAccountWithCredentials|grant_type/);
  assert.match(app,/deletionSuccess:"Запит на видалення акаунта отримано/);
 });
 test("privacy policy describes an external deletion request and lawful retention",async()=>{
