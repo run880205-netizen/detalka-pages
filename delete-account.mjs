@@ -1,35 +1,24 @@
-export async function requestDeletionMagicLink({ supabaseUrl, publishableKey, email, redirectTo, fetchImpl = fetch }) {
-  const endpoint = new URL("/auth/v1/otp", supabaseUrl);
-  endpoint.searchParams.set("redirect_to", redirectTo);
-  // Supabase's GoTrue OTP endpoint accepts create_user=false. Every HTTP
-  // response receives the same public result to prevent account enumeration.
-  await fetchImpl(endpoint, {
+export async function deleteAccountWithCredentials({ supabaseUrl, publishableKey, deleteAccountUrl, email, password, fetchImpl = fetch }) {
+  const tokenUrl = new URL("/auth/v1/token", supabaseUrl);
+  tokenUrl.searchParams.set("grant_type", "password");
+  const authResponse = await fetchImpl(tokenUrl, {
     method: "POST",
     headers: { apikey: publishableKey, "content-type": "application/json" },
-    body: JSON.stringify({ email: email.trim(), create_user: false }),
+    body: JSON.stringify({ email: email.trim(), password }),
   });
-  return { requestAccepted: true };
-}
-
-export async function confirmDeletionWithAccessToken({ supabaseUrl, publishableKey, accessToken, deleteAccountUrl, fetchImpl = fetch }) {
-  if (typeof accessToken !== "string" || accessToken.length < 20) throw new Error("confirmation_expired");
-  const identity = await fetchImpl(new URL("/auth/v1/user", supabaseUrl), {
-    method: "GET",
-    headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}` },
-  });
-  if (!identity.ok) throw new Error("confirmation_expired");
-
+  const authBody = await authResponse.json().catch(() => ({}));
+  if (!authResponse.ok || typeof authBody?.access_token !== "string") {
+    if ([400, 401, 404].includes(authResponse.status)) throw new Error("credentials_invalid");
+    if (authResponse.status === 429) throw new Error("auth_rate_limited");
+    throw new Error("auth_failed");
+  }
   const response = await fetchImpl(deleteAccountUrl, {
     method: "POST",
-    headers: {
-      apikey: publishableKey,
-      Authorization: `Bearer ${accessToken}`,
-      "content-type": "application/json",
-    },
+    headers: { apikey: publishableKey, Authorization: `Bearer ${authBody.access_token}`, "content-type": "application/json" },
     body: "{}",
   });
   const body = await response.json().catch(() => ({}));
-  if (response.status === 401 || response.status === 404) throw new Error("confirmation_expired");
+  if (response.status === 401 || response.status === 404) throw new Error("credentials_invalid");
   if (!response.ok) throw new Error(body?.code === "protected_account" ? "protected_account" : "delete_failed");
   if (body?.deleted !== true) throw new Error("delete_failed");
   return { deleted: true };
