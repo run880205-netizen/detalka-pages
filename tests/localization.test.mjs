@@ -42,7 +42,7 @@ test("public deletion page submits an email-only account deletion request", () =
   assert.match(index, /id="email"[^>]*type="email"/);
   assert.doesNotMatch(index, /id="password"|type="password"/);
   assert.match(index, /id="send-request"[^>]*type="submit"/);
-  assert.equal((index.match(/<input\\b/g) || []).length, 1);
+  assert.equal((index.match(/<input\b/g) || []).length, 1);
   assert.match(app, /submitDeletionRequest/);
   assert.match(deletion, /requestType: "deletion"/);
   assert.match(app, /deletionSuccess:"Запит на видалення акаунта отримано/);
@@ -94,7 +94,7 @@ test("privacy policy describes an external account deletion request", () => {
   assert.match(privacy, /email, пов’язаний з акаунтом/i);
   assert.match(privacy, /email, связанный с аккаунтом/i);
   assert.match(privacy, /email address associated with your account/i);
-  assert.doesNotMatch(privacy, /одноразове посилання|одноразовую ссылку|one-time link/i);
+  assert.match(privacy, /розробник опрацьовує|разработчик обрабатывает|processed by the developer/i);
 });
 
 test("legal language script switches one content block and keeps matching section anchors", () => {
