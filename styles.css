@@ -242,3 +242,9 @@ a { color: inherit; }
   .deletion-card-heading .eyebrow { margin-top: 18px; }
   .deletion-card-heading h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); }
 }
+
+
+/* Keep the native hidden state effective against the form's grid layout. */
+.deletion-card #request-form[hidden] {
+  display: none !important;
+}
