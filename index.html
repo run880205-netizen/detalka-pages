@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f2">
-  <meta name="description" content="Підтвердіть видалення акаунта Деталька через посилання на email.">
+  <meta name="description" content="Видаліть акаунт Деталька, підтвердивши email і пароль.">
   <title>Видалення акаунта — Деталька</title>
-  <link rel="stylesheet" href="styles.css?v=account-deletion-flow">
+  <link rel="stylesheet" href="styles.css?v=account-deletion-ui-20261213">
   <script src="config.js"></script>
-  <script type="module" src="app.js?v=account-deletion-password"></script>
+  <script type="module" src="app.js?v=account-deletion-ui-20261213"></script>
 </head>
 <body data-page="delete">
   <header class="topbar">
@@ -23,13 +23,25 @@
       <p data-i18n="deleteFormLead">Укажіть email і пароль акаунта Деталька. Після натискання кнопки акаунт буде видалено одразу.</p>
     </div>
     <div class="request-card deletion-card">
+      <div class="deletion-card-brand" aria-label="Деталька">
+        <span class="brand-mark" aria-hidden="true">д</span>
+        <span>Деталька</span>
+      </div>
       <form id="request-form" novalidate>
         <label for="email" data-i18n="emailLabel">Email акаунта</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
         <label for="password" data-i18n="passwordLabel">Пароль акаунта</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-        <label for="password" data-i18n="passwordLabel">Пароль акаунта</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <div class="password-field">
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="password-toggle" type="button" data-password-toggle aria-label="Показати пароль" aria-controls="password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+              <path class="password-eye-slash" d="M3 3l18 18"></path>
+            </svg>
+            <span class="visually-hidden" data-i18n="showPassword">Показати пароль</span>
+          </button>
+        </div>
         <button id="send-request" class="button button-primary" type="submit" data-i18n="deleteConfirmAction">Видалити акаунт</button>
         <p class="field-hint" data-i18n="deletionWarning">Дія незворотна. Акаунт буде видалено одразу; персональні дані в пов’язаних замовленнях буде знеособлено відповідно до політики конфіденційності.</p>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>

@@ -80,6 +80,11 @@ test("public page stays open without prior login and uses email plus password fi
   assert.match(page, /<body data-page="delete">/);
   assert.match(page, /id="email"[^>]*type="email"/);
   assert.match(page, /id="password"[^>]*type="password"[^>]*autocomplete="current-password"/);
+  assert.equal((page.match(/id="password"/g) || []).length, 1);
+  assert.equal((page.match(/for="password"/g) || []).length, 1);
+  assert.match(page, /class="deletion-card-brand"[^>]*aria-label="Деталька"/);
+  assert.match(page, /data-password-toggle/);
+  assert.match(page, /data-i18n="showPassword"/);
   assert.match(page, /Видалення акаунта Деталька|Delete your Detalka account/);
 });
 
