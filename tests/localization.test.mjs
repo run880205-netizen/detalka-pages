@@ -38,16 +38,14 @@ test("deletion page and shared navigation keys exist in all three dictionaries",
   }
 });
 
-test("public deletion page uses email and password for immediate account deletion", () => {
+test("public deletion page submits an email-only account deletion request", () => {
   assert.match(index, /id="email"[^>]*type="email"/);
-  assert.match(index, /id="password"[^>]*type="password"/);
+  assert.doesNotMatch(index, /id="password"|type="password"/);
   assert.match(index, /id="send-request"[^>]*type="submit"/);
-  assert.equal((index.match(/<input\b/g) || []).length, 2);
-  assert.match(app, /deleteAccountWithCredentials/);
-  assert.match(deletion, /grant_type/);
-  assert.match(app, /deletionInvalid/);
-  assert.match(app, /Введіть email і пароль/);
-  assert.match(app, /Enter the email and password/);
+  assert.equal((index.match(/<input\\b/g) || []).length, 1);
+  assert.match(app, /submitDeletionRequest/);
+  assert.match(deletion, /requestType: "deletion"/);
+  assert.match(app, /deletionSuccess:"Запит на видалення акаунта отримано/);
 });
 
 test("privacy policy has seven structured sections per language with unique anchors", () => {
@@ -73,7 +71,7 @@ test("privacy policy has seven structured sections per language with unique anch
     assert.match(block, /TurboSMS/);
     assert.match(block, /AES-256/);
     assert.match(block, /TLS 1\.2/);
-    assert.match(block, /email і пароль|email и пароль|account email and password/i);
+    assert.match(block, /запит на видалення|запрос на удаление|deletion request/i);
     assert.match(block, /знеособлен|обезлич|anonymi[sz]/i);
     assert.match(block, /Deleted account/);
     assert.match(block, /автоматич|automatic/i);
@@ -92,10 +90,10 @@ test("privacy policy keeps the required operator, delivery, and store details", 
   }
 });
 
-test("privacy policy describes direct account deletion using account credentials", () => {
-  assert.match(privacy, /email і пароль акаунта/i);
-  assert.match(privacy, /email и пароль аккаунта/i);
-  assert.match(privacy, /account email and password/i);
+test("privacy policy describes an external account deletion request", () => {
+  assert.match(privacy, /email, пов’язаний з акаунтом/i);
+  assert.match(privacy, /email, связанный с аккаунтом/i);
+  assert.match(privacy, /email address associated with your account/i);
   assert.doesNotMatch(privacy, /одноразове посилання|одноразовую ссылку|one-time link/i);
 });
 
