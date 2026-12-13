@@ -80,7 +80,11 @@ test("public page stays open without prior login and uses email plus password fi
   assert.match(page, /<body data-page="delete">/);
   assert.match(page, /id="email"[^>]*type="email"/);
   assert.match(page, /id="password"[^>]*type="password"[^>]*autocomplete="current-password"/);
-  assert.match(page, /Видалення акаунта Деталька|Delete your Detalka account/);
+  assert.equal((page.match(/id="password"/g) || []).length, 1, "the password input must appear exactly once");
+  assert.equal((page.match(/for="password"/g) || []).length, 1, "the password label must appear exactly once");
+  const ids = [...page.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(new Set(ids).size, ids.length, "all HTML ids must be unique");
+  assert.match(page, /<div class="request-card deletion-card">[\\s\\S]*?<div class="deletion-card-brand"[^>]*>[\\s\\S]*?Деталька[\\s\\S]*?<h1[^>]*data-i18n="deleteFormTitle"/);
 });
 
 test("site deletion flow does not use email OTP or create a manual request", async () => {
