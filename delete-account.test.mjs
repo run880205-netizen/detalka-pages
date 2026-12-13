@@ -90,7 +90,7 @@ test("privacy policy describes the same password-authenticated immediate deletio
     assert.match(section, /email/i);
     assert.match(section, /password|пароль/i);
     assert.match(section, /delete-account/);
-    assert.match(section, /Auth-акаунт|Auth account/);
+    assert.match(section, /Auth-акаунт|Auth-аккаунт|Auth account/);
   }
   assert.match(policy, /Мінімальні відомості про замовлення можуть зберігатися лише відповідно до вимог закону/);
   assert.match(policy, /Минимальные сведения о заказах могут храниться только согласно требованиям закона/);
