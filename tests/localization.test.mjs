@@ -117,7 +117,7 @@ test("legal language script switches one content block and keeps matching sectio
 });
 
 test("public offer has unique language-scoped section ids", () => {
-  const allIds = [...offer.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+  const allIds = [...offer.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(allIds).size, allIds.length, "offer ids must be unique across language blocks");
 
   for (const locale of ["uk", "ru", "en"]) {
@@ -137,9 +137,9 @@ test("public offer has unique language-scoped section ids", () => {
 });
 
 test("language selection works when browser storage is unavailable", () => {
-  assert.match(app, /function readSavedLanguage\\(\\)[\\s\\S]*?try[\\s\\S]*?localStorage\\.getItem/);
-  assert.match(app, /localStorage\\.setItem\\("detalka-language", language\\)/);
-  assert.match(app, /catch \\{/);
+  assert.match(app, /function readSavedLanguage\(\)[\s\S]*?try[\s\S]*?localStorage\.getItem/);
+  assert.match(app, /localStorage\.setItem\("detalka-language", language\)/);
+  assert.match(app, /catch \{/);
 });
 
 test("pages load the ES module app script and responsive legal styles", () => {
