@@ -38,14 +38,14 @@ test("deletion page and shared navigation keys exist in all three dictionaries",
   }
 });
 
-test("public deletion page submits an email-only account deletion request", () => {
+test("public deletion page submits email and password for immediate deletion", () => {
   assert.match(index, /id="email"[^>]*type="email"/);
-  assert.doesNotMatch(index, /id="password"|type="password"/);
+  assert.match(index, /id="password"[^>]*type="password"/);
   assert.match(index, /id="send-request"[^>]*type="submit"/);
-  assert.equal((index.match(/<input\b/g) || []).length, 1);
-  assert.match(app, /submitDeletionRequest/);
-  assert.match(deletion, /requestType: "deletion"/);
-  assert.match(app, /deletionSuccess:"Запит на видалення акаунта отримано/);
+  assert.match(app, /deleteAccountWithCredentials/);
+  assert.match(deletion, /signInWithPassword/);
+  assert.match(deletion, /functions\/v1\/delete-account|deleteAccountUrl/);
+  assert.match(app, /deletionSuccess:"Акаунт видалено, а пов’язані персональні дані знеособлено/);
 });
 
 test("privacy policy has seven structured sections per language with unique anchors", () => {
@@ -90,11 +90,17 @@ test("privacy policy keeps the required operator, delivery, and store details", 
   }
 });
 
-test("privacy policy describes an external account deletion request", () => {
-  assert.match(privacy, /email, пов’язаний з акаунтом/i);
-  assert.match(privacy, /email, связанный с аккаунтом/i);
-  assert.match(privacy, /email address associated with your account/i);
-  assert.match(privacy, /розробник опрацьовує|разработчик обрабатывает|processed by the developer/i);
+test("privacy policy describes the same immediate password-authenticated deletion in all languages", () => {
+  for (const locale of ["uk", "ru", "en"]) {
+    const block = localeBlock(privacy, locale);
+    assert.match(block, /email/i);
+    assert.match(block, /password|пароль/i);
+    assert.match(block, /delete-account/);
+    assert.match(block, /Auth-акаунт|Auth account/);
+  }
+  assert.match(privacy, /Мінімальні відомості про замовлення можуть зберігатися лише відповідно до вимог закону/);
+  assert.match(privacy, /Минимальные сведения о заказах могут храниться только согласно требованиям закона/);
+  assert.match(privacy, /Minimal order records may be retained only as legally required/);
 });
 
 test("legal language script switches one content block and keeps matching section anchors", () => {
