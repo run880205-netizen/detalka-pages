@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f2">
-  <meta name="description" content="Надішліть запит на видалення акаунта «Деталька» через зовнішню вебсторінку.">
+  <meta name="description" content="Видаліть акаунт «Деталька» після входу за email і паролем.">
   <title>Видалення акаунта — Деталька</title>
-  <link rel="stylesheet" href="styles.css?v=deletion-request-20261213">
+  <link rel="stylesheet" href="styles.css?v=direct-delete-20261213">
   <script src="config.js"></script>
-  <script type="module" src="app.js?v=deletion-request-20261213"></script>
+  <script type="module" src="app.js?v=direct-delete-20261213"></script>
 </head>
 <body data-page="delete">
   <header class="topbar">
@@ -43,15 +43,15 @@
       <ol class="deletion-steps" aria-label="Порядок видалення">
         <li>
           <span class="deletion-step-number" aria-hidden="true">1</span>
-          <span data-i18n="deleteStepEmail">Введіть email, який використовуєте для входу в застосунок.</span>
+          <span data-i18n="deleteStepEmail">Введіть email і пароль свого акаунта.</span>
         </li>
         <li>
           <span class="deletion-step-number" aria-hidden="true">2</span>
-          <span data-i18n="deleteStepLink">Запит на видалення буде надіслано для опрацювання.</span>
+          <span data-i18n="deleteStepLink">Supabase перевірить вхід і видалить акаунт.</span>
         </li>
         <li>
           <span class="deletion-step-number" aria-hidden="true">3</span>
-          <span data-i18n="deleteStepDone">Після надсилання побачите підтвердження отримання запиту.</span>
+          <span data-i18n="deleteStepDone">Сторінка одразу покаже результат видалення.</span>
         </li>
       </ol>
 
@@ -67,13 +67,15 @@
           aria-describedby="deletion-warning"
           required
         >
+        <label for="password" data-i18n="passwordLabel">Пароль</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
         <button id="send-request" class="button button-primary" type="submit" data-i18n="deleteConfirmAction">Видалити акаунт</button>
-        <p id="deletion-warning" class="field-hint" data-i18n="deletionWarning">Надсилання форми створює запит на видалення. Ми опрацюємо його та видалимо акаунт і пов’язані дані, крім відомостей, які потрібно зберігати за законом.</p>
+        <p id="deletion-warning" class="field-hint" data-i18n="deletionWarning">Після підтвердження входу акаунт буде видалено, а пов’язані персональні дані знеособлено. Мінімальні відомості про замовлення можуть зберігатися лише відповідно до вимог закону.</p>
         <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
       </form>
 
-      <p id="deletion-success" class="form-status deletion-success" data-state="success" role="status" aria-live="polite" hidden data-i18n="deletionSuccess">Акаунт видалено.</p>
-      <p class="deletion-help"><span data-i18n="deleteHelp">Якщо ви не маєте доступу до email або маєте запит щодо персональних даних, зв’яжіться з продавцем:</span> <a href="mailto:zalizomoto@gmail.com">zalizomoto@gmail.com</a>.</p>
+      <p id="deletion-success" class="form-status deletion-success" data-state="success" role="status" aria-live="polite" hidden data-i18n="deletionSuccess">Акаунт видалено, а пов’язані персональні дані знеособлено. Мінімальні відомості про замовлення можуть зберігатися лише відповідно до вимог закону.</p>
+      <p class="deletion-help"><span data-i18n="deleteHelp">Забули пароль? Зверніться для відновлення доступу:</span> <a href="mailto:zalizomoto@gmail.com">zalizomoto@gmail.com</a>.</p>
       <a class="privacy-link" href="privacy.html" data-i18n="footerPrivacy">Політика конфіденційності</a>
     </section>
   </main>
