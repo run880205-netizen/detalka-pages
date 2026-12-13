@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#f5f7f2">
   <meta name="description" content="Політика конфіденційності застосунку «Деталька»: які дані використовуються, кому передаються, як захищаються та як видалити акаунт.">
   <title>Політика конфіденційності — Деталька</title>
-  <link rel="stylesheet" href="styles.css?v=privacy-layout-20261213">
+  <link rel="stylesheet" href="styles.css?v=direct-delete-20261213">
   <script src="config.js"></script>
-  <script type="module" src="app.js?v=privacy-layout-20261213"></script>
-  <script src="legal.js?v=privacy-layout-20261213" defer></script>
+  <script type="module" src="app.js?v=direct-delete-20261213"></script>
+  <script src="legal.js?v=direct-delete-20261213" defer></script>
 </head>
 <body data-page="privacy">
   <header class="topbar">
@@ -86,7 +86,7 @@
 
         <section class="policy-card policy-card-wide" id="uk-deletion" data-section="deletion" aria-labelledby="uk-deletion-title">
           <h2 id="uk-deletion-title">Видалення акаунта і записи замовлень</h2>
-          <p>Видалити акаунт можна в налаштуваннях застосунку або на <a href="index.html">зовнішній сторінці видалення</a>. На сайті потрібно вказати лише email акаунта — пароль вводити не потрібно. Для наявного акаунта Supabase надсилає одноразове посилання. Після переходу за ним сервер перевіряє підтверджену сесію та автоматично видаляє акаунт. Новий акаунт не створюється; відповідь форми не повідомляє, чи зареєстрований указаний email. Прострочене або використане посилання можна запросити повторно.</p>
+          <p>Видалити акаунт можна в налаштуваннях застосунку або на <a href="index.html">зовнішній сторінці видалення</a>. На сайті потрібно ввести email і пароль акаунта, які використовуються для входу в застосунок. Supabase Auth перевіряє облікові дані; якщо вони правильні, сервер видаляє саме цей акаунт одразу. Пароль використовується лише для перевірки та не зберігається. Якщо дані неправильні, сторінка показує зрозумілу помилку. Адміністративні акаунти захищені від видалення.</p>
           <p><strong>Видаляється або очищається:</strong> Auth-акаунт і email; ім’я замінюється на службове значення «Deleted account»; телефон, населений пункт, адреса, дані відділення/поштомата й коментар очищаються; дані відправлень і ТТН, push-токени та внутрішні сповіщення видаляються. Не відправлені або невдалі повідомлення з черги також видаляються. Повідомлення, які вже були доставлені до Telegram або TurboSMS, можуть залишатися в цих сервісах за їхніми правилами.</p>
           <p><strong>Може залишитися в знеособленому вигляді:</strong> номер і дата замовлення, склад товарів, кількість, ціни, сума та статуси. Прямий зв’язок із видаленим акаунтом прибирається. Ці відомості зберігаються, коли цього вимагає закон або потрібно завершити розгляд претензії; технічні записи про факт відправлення повідомлень можуть залишатися без контактних даних.</p>
           <p>Після видалення старий email більше не дає змоги увійти. Для подальшого користування застосунком можна створити новий акаунт.</p>
@@ -149,7 +149,7 @@
 
         <section class="policy-card policy-card-wide" id="ru-deletion" data-section="deletion" aria-labelledby="ru-deletion-title">
           <h2 id="ru-deletion-title">Удаление аккаунта и записи заказов</h2>
-          <p>Удалить аккаунт можно в настройках приложения или на <a href="index.html">внешней странице удаления</a>. На сайте нужно указать только email аккаунта — пароль вводить не нужно. Для существующего аккаунта Supabase отправляет одноразовую ссылку. После перехода по ней сервер проверяет подтверждённую сессию и автоматически удаляет аккаунт. Новый аккаунт не создаётся; ответ формы не сообщает, зарегистрирован ли указанный email. Просроченную или использованную ссылку можно запросить повторно.</p>
+          <p>Удалить аккаунт можно в настройках приложения или на <a href="index.html">внешней странице удаления</a>. На сайте нужно ввести email и пароль аккаунта, которые используются для входа в приложение. Supabase Auth проверяет учётные данные; если они верны, сервер сразу удаляет именно этот аккаунт. Пароль используется только для проверки и не сохраняется. Если данные неверны, страница показывает понятную ошибку. Административные аккаунты защищены от удаления.</p>
           <p><strong>Удаляется или очищается:</strong> Auth-аккаунт и email; имя заменяется на служебное значение «Deleted account»; телефон, населённый пункт, адрес, данные отделения/почтомата и комментарий очищаются; данные отправлений и ТТН, push-токены и внутренние уведомления удаляются. Неотправленные или неуспешные сообщения из очереди также удаляются. Сообщения, уже доставленные в Telegram или TurboSMS, могут оставаться в этих сервисах по их правилам.</p>
           <p><strong>Может остаться в обезличенном виде:</strong> номер и дата заказа, состав товаров, количество, цены, сумма и статусы. Прямая связь с удалённым аккаунтом удаляется. Эти сведения сохраняются, когда этого требует закон или необходимо завершить рассмотрение претензии; технические записи о факте отправки сообщений могут оставаться без контактных данных.</p>
           <p>После удаления старый email больше не позволяет войти. Для дальнейшего использования приложения можно создать новый аккаунт.</p>
@@ -212,7 +212,7 @@
 
         <section class="policy-card policy-card-wide" id="en-deletion" data-section="deletion" aria-labelledby="en-deletion-title">
           <h2 id="en-deletion-title">Account deletion and order records</h2>
-          <p>You can delete your account in the app settings or on the <a href="index.html">external account-deletion page</a>. The website asks only for the account email; you do not enter a password there. For an existing account, Supabase sends a one-time link. Opening the link lets the server verify the confirmed session and delete the account automatically. No new account is created, and the form response does not reveal whether the email is registered. An expired or used link can be requested again.</p>
+          <p>You can delete your account in the app settings or on the <a href="index.html">external account-deletion page</a>. On the website, enter the account email and password used to sign in to the app. Supabase Auth verifies the credentials; if they are correct, the server immediately deletes that account. The password is used only for verification and is not stored. If the credentials are incorrect, the page displays a clear error. Administrator accounts are protected from deletion.</p>
           <p><strong>Deleted or cleared:</strong> the Auth account and email; the name is replaced with “Deleted account”; phone, settlement, address, branch/parcel-locker details, and comment are cleared; shipment and tracking records, push tokens, and in-app notifications are deleted. Unsent or failed queued messages are also deleted. Messages already delivered to Telegram or TurboSMS may remain with those services under their own terms.</p>
           <p><strong>May be retained in anonymized form:</strong> order number and date, items, quantities, prices, total, and statuses. The direct link to the deleted account is removed. These details are retained where required by law or needed to resolve a claim; technical records showing message delivery may remain without contact details.</p>
           <p>After deletion, the old email can no longer be used to sign in. You may create a new account to use the app again.</p>
