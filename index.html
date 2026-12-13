@@ -4,42 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f2">
-  <meta name="description" content="Видаліть акаунт Деталька після підтвердження email за одноразовим посиланням.">
-  <title>Видалення акаунта Деталька — Деталька</title>
-  <link rel="stylesheet" href="styles.css?v=account-deletion-magic-link">
+  <meta name="description" content="Видаліть акаунт «Деталька»: вкажіть email, підтвердьте запит одноразовим посиланням і дочекайтеся автоматичного видалення.">
+  <title>Видалення акаунта — Деталька</title>
+  <link rel="stylesheet" href="styles.css?v=privacy-layout-20261213">
   <script src="config.js"></script>
-  <script type="module" src="app.js?v=account-deletion-magic-link"></script>
+  <script type="module" src="app.js?v=privacy-layout-20261213"></script>
 </head>
 <body data-page="delete">
   <header class="topbar">
-    <a class="brand" href="index.html" aria-label="Деталька"><span class="brand-mark">д</span><span>деталька<span class="brand-dot">.</span></span></a>
-    <nav class="site-links" aria-label="Site navigation"><a class="current" href="index.html" data-i18n="navDelete">Видалення акаунта</a><a href="privacy.html" data-i18n="navPrivacy">Конфіденційність</a><a href="offer.html" data-i18n="navOffer">Публічна оферта</a></nav>
-    <nav class="language" aria-label="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></nav>
+    <a class="brand" href="index.html" aria-label="Деталька">
+      <span class="brand-mark" aria-hidden="true">д</span>
+      <span>деталька<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="site-links" aria-label="Навігація сайтом">
+      <a class="current" href="index.html" aria-current="page" data-i18n="navDelete">Видалення акаунта</a>
+      <a href="privacy.html" data-i18n="navPrivacy">Конфіденційність</a>
+      <a href="offer.html" data-i18n="navOffer">Публічна оферта</a>
+    </nav>
+    <nav class="language" aria-label="Мова">
+      <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </nav>
   </header>
+
   <main class="shell request-section deletion-page" id="top">
-    <div class="request-card deletion-card">
+    <section class="request-card deletion-card" aria-labelledby="delete-title">
       <div class="deletion-card-heading">
         <div class="deletion-card-brand" aria-label="Деталька">
           <span class="brand-mark" aria-hidden="true">д</span>
           <span>Деталька<span class="brand-dot">.</span></span>
         </div>
         <p class="eyebrow" data-i18n="deleteFormEyebrow">ВИДАЛЕННЯ АКАУНТА</p>
-        <h1 data-i18n="deleteFormTitle">Видалення акаунта Деталька</h1>
-        <p data-i18n="deleteFormLead">Укажіть email акаунта. Ми надішлемо одноразове посилання для підтвердження видалення.</p>
+        <h1 id="delete-title" data-i18n="deleteFormTitle">Видалення акаунта Деталька</h1>
+        <p data-i18n="deleteFormLead">Укажіть email, який ви використовуєте для входу. Пароль на цій сторінці вводити не потрібно. Ми надішлемо одноразове посилання; після переходу за ним акаунт буде видалено автоматично.</p>
       </div>
+
+      <ol class="deletion-steps" aria-label="Порядок видалення">
+        <li>
+          <span class="deletion-step-number" aria-hidden="true">1</span>
+          <span data-i18n="deleteStepEmail">Укажіть email свого акаунта та надішліть запит.</span>
+        </li>
+        <li>
+          <span class="deletion-step-number" aria-hidden="true">2</span>
+          <span data-i18n="deleteStepLink">Відкрийте лист від Supabase та перейдіть за одноразовим посиланням.</span>
+        </li>
+        <li>
+          <span class="deletion-step-number" aria-hidden="true">3</span>
+          <span data-i18n="deleteStepDone">Після перевірки посилання акаунт буде видалено автоматично.</span>
+        </li>
+      </ol>
+
       <form id="request-form" novalidate>
         <label for="email" data-i18n="emailLabel">Email акаунта</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
-        <button id="send-request" class="button button-primary" type="submit" data-i18n="deleteConfirmAction">Видалити акаунт</button>
-        <p class="field-hint" data-i18n="deletionWarning">Дія незворотна. Дані замовлення буде знеособлено відповідно до політики конфіденційності.</p>
-        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          placeholder="name@example.com"
+          aria-describedby="deletion-warning"
+          required
+        >
+        <button id="send-request" class="button button-primary" type="submit" data-i18n="deleteConfirmAction">Надіслати посилання для видалення</button>
+        <p id="deletion-warning" class="field-hint" data-i18n="deletionWarning">Після підтвердження акаунт буде видалено. Контактні й адресні дані очистяться; частина відомостей про замовлення може залишитися знеособленою, якщо цього вимагає закон або розгляд претензії.</p>
+        <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
       </form>
+
       <p id="deletion-success" class="form-status deletion-success" data-state="success" role="status" aria-live="polite" hidden data-i18n="deletionSuccess">Акаунт видалено.</p>
+      <p class="deletion-help"><span data-i18n="deleteHelp">Якщо ви не маєте доступу до email або маєте запит щодо персональних даних, зв’яжіться з продавцем:</span> <a href="mailto:zalizomoto@gmail.com">zalizomoto@gmail.com</a>.</p>
       <a class="privacy-link" href="privacy.html" data-i18n="footerPrivacy">Політика конфіденційності</a>
-    </div>
+    </section>
   </main>
+
   <footer class="shell footer">
-    <a class="brand" href="index.html"><span class="brand-mark">д</span><span>деталька<span class="brand-dot">.</span></span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">д</span>
+      <span>деталька<span class="brand-dot">.</span></span>
+    </a>
     <p data-i18n="footerText">Інформація для користувачів Android-застосунку «Деталька».</p>
     <a href="privacy.html" data-i18n="footerPrivacy">Політика конфіденційності</a>
     <a href="offer.html" data-i18n="footerOffer">Публічна оферта</a>
