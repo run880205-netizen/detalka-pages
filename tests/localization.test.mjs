@@ -71,7 +71,7 @@ test("privacy policy has seven structured sections per language with unique anch
     assert.match(block, /TurboSMS/);
     assert.match(block, /AES-256/);
     assert.match(block, /TLS 1\.2/);
-    assert.match(block, /запит на видалення|запрос на удаление|deletion request/i);
+    assert.match(block, /видалення акаунта|удалить аккаунт|account deletion/i);
     assert.match(block, /знеособлен|обезлич|anonymi[sz]/i);
     assert.match(block, /Deleted account/);
     assert.match(block, /автоматич|automatic/i);
@@ -96,7 +96,7 @@ test("privacy policy describes the same immediate password-authenticated deletio
     assert.match(block, /email/i);
     assert.match(block, /password|пароль/i);
     assert.match(block, /delete-account/);
-    assert.match(block, /Auth-акаунт|Auth account/);
+    assert.match(block, /Auth-акаунт|Auth-аккаунт|Auth account/);
   }
   assert.match(privacy, /Мінімальні відомості про замовлення можуть зберігатися лише відповідно до вимог закону/);
   assert.match(privacy, /Минимальные сведения о заказах могут храниться только согласно требованиям закона/);
