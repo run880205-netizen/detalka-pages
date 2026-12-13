@@ -38,22 +38,16 @@ test("deletion page and shared navigation keys exist in all three dictionaries",
   }
 });
 
-test("public deletion page uses one email field and explains the one-time confirmation flow", () => {
-  assert.match(index, /<h1[^>]*data-i18n="deleteFormTitle"/);
+test("public deletion page uses email and password for immediate account deletion", () => {
   assert.match(index, /id="email"[^>]*type="email"/);
+  assert.match(index, /id="password"[^>]*type="password"/);
   assert.match(index, /id="send-request"[^>]*type="submit"/);
-  assert.equal((index.match(/<input\b/g) || []).length, 1);
-  assert.doesNotMatch(index, /id="password"|id="message"|request-type/);
-  assert.match(index, /deleteStepEmail/);
-  assert.match(index, /deleteStepLink/);
-  assert.match(index, /deleteStepDone/);
-  assert.match(index, /deletionWarning/);
-  assert.match(app, /requestDeletionMagicLink/);
-  assert.match(deletion, /create_user:\s*false/);
-  assert.match(app, /deletionCheckEmail/);
-  assert.match(app, /history\.replaceState\(null, "",/);
-  assert.match(app, /Пароль на цій сторінці вводити не потрібно/);
-  assert.match(app, /You do not enter a password on this page/);
+  assert.equal((index.match(/<input\\b/g) || []).length, 2);
+  assert.match(app, /deleteAccountWithCredentials/);
+  assert.match(deletion, /grant_type/);
+  assert.match(app, /deletionInvalid/);
+  assert.match(app, /Введіть email і пароль/);
+  assert.match(app, /Enter the email and password/);
 });
 
 test("privacy policy has seven structured sections per language with unique anchors", () => {
@@ -98,12 +92,11 @@ test("privacy policy keeps the required operator, delivery, and store details", 
   }
 });
 
-test("privacy page does not describe password entry for external deletion", () => {
-  assert.doesNotMatch(privacy, /На сторінці видалення користувач вводить email і пароль/i);
-  assert.doesNotMatch(privacy, /На странице удаления пользователь вводит email и пароль/i);
-  assert.doesNotMatch(privacy, /deletion page accepts the account email and password/i);
-  assert.match(privacy, /пароль вводити не потрібно/i);
-  assert.match(privacy, /you do not enter a password/i);
+test("privacy policy describes direct account deletion using account credentials", () => {
+  assert.match(privacy, /email і пароль акаунта/i);
+  assert.match(privacy, /email и пароль аккаунта/i);
+  assert.match(privacy, /account email and password/i);
+  assert.doesNotMatch(privacy, /одноразове посилання|одноразовую ссылку|one-time link/i);
 });
 
 test("legal language script switches one content block and keeps matching section anchors", () => {
