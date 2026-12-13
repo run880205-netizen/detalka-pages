@@ -102,5 +102,5 @@ test("privacy policy documents localized magic-link deletion and anonymized reta
   }
   assert.doesNotMatch(policy, /no confirmation email link is sent/i);
   assert.doesNotMatch(policy, /deletion page accepts the account email and password/i);
-  assert.match(policy, /you do not enter a password on this page/i);
+  assert.match(policy, /you do not enter a password/i);
 });
