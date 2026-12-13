@@ -1,40 +1,32 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { deleteAccountWithCredentials } from "./delete-account.mjs";
-const config={supabaseUrl:"https://example.supabase.co",publishableKey:"sb_publishable_test",deleteAccountUrl:"https://example.supabase.co/functions/v1/delete-account",email:"buyer@example.com",password:"correct-password"};
+import { submitDeletionRequest } from "./delete-account.mjs";
+const config={supabaseUrl:"https://example.supabase.co",publishableKey:"sb_publishable_test",deletionRequestUrl:"https://example.supabase.co/functions/v1/account-deletion-request",email:"buyer@example.com"};
 const response=(status,body={})=>({ok:status>=200&&status<300,status,json:async()=>body});
-test("verifies account credentials then immediately deletes the authenticated account",async()=>{
- const calls=[];
- const result=await deleteAccountWithCredentials({...config,fetchImpl:async(url,options)=>{calls.push({url:new URL(url),options});return calls.length===1?response(200,{access_token:"verified-access-token-123456789"}):response(200,{deleted:true});}});
- assert.deepEqual(result,{deleted:true});assert.equal(calls.length,2);
- assert.equal(calls[0].url.pathname,"/auth/v1/token");assert.equal(calls[0].url.searchParams.get("grant_type"),"password");
- assert.deepEqual(JSON.parse(calls[0].options.body),{email:config.email,password:config.password});
- assert.equal(calls[1].url.href,config.deleteAccountUrl);assert.equal(calls[1].options.headers.Authorization,"Bearer verified-access-token-123456789");
+test("submits an email-only account deletion request",async()=>{
+ let call;const result=await submitDeletionRequest({...config,fetchImpl:async(url,options)=>{call={url,options};return response(200,{received:true,requestId:"request-1"});}});
+ assert.deepEqual(result,{received:true});assert.equal(call.url,config.deletionRequestUrl);
+ assert.equal(call.options.method,"POST");assert.equal(call.options.headers.apikey,config.publishableKey);
+ assert.deepEqual(JSON.parse(call.options.body),{email:config.email,requestType:"deletion",message:""});
 });
-test("invalid credentials never reach account deletion",async()=>{
- let calls=0;await assert.rejects(deleteAccountWithCredentials({...config,fetchImpl:async()=>{calls++;return response(400,{error:"invalid_grant"});}}),/credentials_invalid/);assert.equal(calls,1);
+test("invalid email and rate limit are shown as errors",async()=>{
+ await assert.rejects(submitDeletionRequest({...config,fetchImpl:async()=>response(400,{code:"invalid_email"})}),/invalid_email/);
+ await assert.rejects(submitDeletionRequest({...config,fetchImpl:async()=>response(429,{code:"too_many_requests"})}),/too_many_requests/);
 });
-test("rate limits and network failures are surfaced",async()=>{
- await assert.rejects(deleteAccountWithCredentials({...config,fetchImpl:async()=>response(429)}),/auth_rate_limited/);
- await assert.rejects(deleteAccountWithCredentials({...config,fetchImpl:async()=>{throw new Error("network unavailable");}}),/network unavailable/);
-});
-test("administrator protection is surfaced",async()=>{
- let calls=0;await assert.rejects(deleteAccountWithCredentials({...config,fetchImpl:async()=>++calls===1?response(200,{access_token:"verified-access-token-123456789"}):response(403,{code:"protected_account"})}),/protected_account/);
-});
-test("public form asks for email and password and has success status",async()=>{
+test("server failures are surfaced",async()=>{await assert.rejects(submitDeletionRequest({...config,fetchImpl:async()=>response(503,{code:"request_store_unavailable"})}),/request_failed/);});
+test("public page asks only for account email and confirms request receipt",async()=>{
  const page=await readFile(new URL("./index.html",import.meta.url),"utf8");
- assert.match(page,/id="email"[^>]*type="email"/);assert.match(page,/id="password"[^>]*type="password"/);
- assert.match(page,/id="send-request"[^>]*type="submit"/);assert.equal((page.match(/<input\b/g)||[]).length,2);assert.match(page,/id="deletion-success"/);
+ assert.match(page,/id="email"[^>]*type="email"/);assert.doesNotMatch(page,/id="password"|type="password"/);
+ assert.match(page,/id="send-request"[^>]*type="submit"/);assert.match(page,/id="deletion-success"/);
 });
-test("browser flow uses direct verification and does not persist credentials or tokens",async()=>{
+test("browser flow submits a request and does not claim immediate deletion",async()=>{
  const app=await readFile(new URL("./app.js",import.meta.url),"utf8");
- assert.match(app,/deleteAccountWithCredentials/);assert.doesNotMatch(app,/requestDeletionMagicLink|confirmDeletionWithAccessToken|history\.replaceState/);
- assert.doesNotMatch(app,/localStorage\.setItem\([^\n]*(access_token|refresh_token|password)/i);
+ assert.match(app,/submitDeletionRequest/);assert.doesNotMatch(app,/deleteAccountWithCredentials|password|grant_type/);
+ assert.match(app,/deletionSuccess:"Запит на видалення акаунта отримано/);
 });
-test("privacy policy documents direct localized deletion and retained anonymized order data",async()=>{
+test("privacy policy describes an external deletion request and lawful retention",async()=>{
  const policy=await readFile(new URL("./privacy.html",import.meta.url),"utf8");
  const sections=[...policy.matchAll(/<section[^>]*data-section="deletion"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>m[1]);
- assert.equal(sections.length,3);for(const section of sections){assert.match(section,/password|пароль/i);assert.match(section,/anonymi[sz]|знеособлен|обезлич/i);}
- assert.doesNotMatch(policy,/one-time link|одноразове посилання|одноразовую ссылку/i);
+ assert.equal(sections.length,3);for(const section of sections){assert.match(section,/request|запит|запрос/i);assert.match(section,/anonymi[sz]|знеособлен|обезлич/i);}
 });
