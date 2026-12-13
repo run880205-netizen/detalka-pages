@@ -42,7 +42,7 @@ test("public deletion page uses email and password for immediate account deletio
   assert.match(index, /id="email"[^>]*type="email"/);
   assert.match(index, /id="password"[^>]*type="password"/);
   assert.match(index, /id="send-request"[^>]*type="submit"/);
-  assert.equal((index.match(/<input\\b/g) || []).length, 2);
+  assert.equal((index.match(/<input\b/g) || []).length, 2);
   assert.match(app, /deleteAccountWithCredentials/);
   assert.match(deletion, /grant_type/);
   assert.match(app, /deletionInvalid/);
@@ -73,7 +73,7 @@ test("privacy policy has seven structured sections per language with unique anch
     assert.match(block, /TurboSMS/);
     assert.match(block, /AES-256/);
     assert.match(block, /TLS 1\.2/);
-    assert.match(block, /одноразов|one-time/i);
+    assert.match(block, /email і пароль|email и пароль|account email and password/i);
     assert.match(block, /знеособлен|обезлич|anonymi[sz]/i);
     assert.match(block, /Deleted account/);
     assert.match(block, /автоматич|automatic/i);
