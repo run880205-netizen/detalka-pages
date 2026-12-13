@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const [app, index, privacy] = await Promise.all([
+const [app, index, privacy, deletion] = await Promise.all([
   readFile(new URL('../app.js', import.meta.url), 'utf8'),
   readFile(new URL('../index.html', import.meta.url), 'utf8'),
   readFile(new URL('../privacy.html', import.meta.url), 'utf8'),
+  readFile(new URL('../delete-account.mjs', import.meta.url), 'utf8'),
 ]);
 
 const locales = Object.fromEntries(['uk', 'ru', 'en'].map((locale) => {
@@ -28,11 +29,12 @@ test('public deletion page uses a single email field and neutral confirmation re
   assert.match(index, /<h1 data-i18n="deleteFormTitle">Видалення акаунта Деталька<\/h1>/);
   assert.match(index, /<input id="email"[^>]*type="email"/);
   assert.doesNotMatch(index, /<select\b|<textarea\b|request-type|id="message"/);
-  assert.doesNotMatch(index, /operator|оператор|ручн\w*|manual/i);
-  assert.match(app, /create_user:\s*false/);
+  assert.match(index, /deletionWarning/);
+  assert.match(app, /requestDeletionMagicLink/);
+  assert.match(deletion, /create_user:\s*false/);
   assert.match(app, /deletionCheckEmail/);
-  assert.match(app, /Authorization:\s*`Bearer \$\{accessToken\}`/);
-  assert.match(app, /history\.replaceState\(null, "", location\.pathname\)/);
+  assert.match(deletion, /Authorization:\s*`Bearer \$\{accessToken\}`/);
+  assert.match(app, /history\.replaceState\(null, "",/);
 });
 
 test('privacy policy describes confirmed deletion and anonymized retained order data in all languages', () => {

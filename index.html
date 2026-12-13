@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f2">
-  <meta name="description" content="Видаліть акаунт Деталька, підтвердивши email і пароль облікового запису.">
-  <title>Видалення акаунта — Деталька</title>
-  <link rel="stylesheet" href="styles.css?v=account-deletion-flow">
+  <meta name="description" content="Видаліть акаунт Деталька після підтвердження email за одноразовим посиланням.">
+  <title>Видалення акаунта Деталька — Деталька</title>
+  <link rel="stylesheet" href="styles.css?v=account-deletion-magic-link">
   <script src="config.js"></script>
-  <script type="module" src="app.js?v=account-deletion-password"></script>
+  <script type="module" src="app.js?v=account-deletion-magic-link"></script>
 </head>
 <body data-page="delete">
   <header class="topbar">
@@ -24,19 +24,17 @@
           <span>Деталька<span class="brand-dot">.</span></span>
         </div>
         <p class="eyebrow" data-i18n="deleteFormEyebrow">ВИДАЛЕННЯ АКАУНТА</p>
-        <h1 data-i18n="deleteFormTitle">Видалення акаунта</h1>
-        <p data-i18n="deleteFormLead">Укажіть email і пароль акаунта Деталька. Після натискання кнопки акаунт буде видалено одразу.</p>
+        <h1 data-i18n="deleteFormTitle">Видалення акаунта Деталька</h1>
+        <p data-i18n="deleteFormLead">Укажіть email акаунта. Ми надішлемо одноразове посилання для підтвердження видалення.</p>
       </div>
       <form id="request-form" novalidate>
         <label for="email" data-i18n="emailLabel">Email акаунта</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
-        <label for="password" data-i18n="passwordLabel">Пароль акаунта</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
         <button id="send-request" class="button button-primary" type="submit" data-i18n="deleteConfirmAction">Видалити акаунт</button>
-        <p class="field-hint" data-i18n="deletionWarning">Дія незворотна. Акаунт буде видалено одразу; персональні дані в пов’язаних замовленнях буде знеособлено відповідно до політики конфіденційності.</p>
+        <p class="field-hint" data-i18n="deletionWarning">Дія незворотна. Дані замовлення буде знеособлено відповідно до політики конфіденційності.</p>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
-      <p id="deletion-success" class="form-status deletion-success" data-state="success" role="status" aria-live="polite" hidden data-i18n="deletionSuccess">Ваш аккаунт успешно удалён</p>
+      <p id="deletion-success" class="form-status deletion-success" data-state="success" role="status" aria-live="polite" hidden data-i18n="deletionSuccess">Акаунт видалено.</p>
       <a class="privacy-link" href="privacy.html" data-i18n="footerPrivacy">Політика конфіденційності</a>
     </div>
   </main>

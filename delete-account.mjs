@@ -1,58 +1,36 @@
-export async function deleteAccountWithCredentials({
-  supabaseUrl,
-  publishableKey,
-  deleteAccountUrl,
-  email,
-  password,
-  fetchImpl = fetch,
-}) {
-  const base = String(supabaseUrl ?? "").trim().replace(/\/$/, "");
-  const key = String(publishableKey ?? "").trim();
-  const normalizedEmail = String(email ?? "").trim();
-  const suppliedPassword = String(password ?? "");
-  if (!base.startsWith("https://") || !key.startsWith("sb_publishable_") ||
-      !String(deleteAccountUrl ?? "").startsWith("https://") ||
-      !normalizedEmail || !suppliedPassword) {
-    throw new Error("invalid_input");
-  }
+export async function requestDeletionMagicLink({ supabaseUrl, publishableKey, email, redirectTo, fetchImpl = fetch }) {
+  const endpoint = new URL("/auth/v1/otp", supabaseUrl);
+  endpoint.searchParams.set("redirect_to", redirectTo);
+  // Supabase's GoTrue OTP endpoint accepts create_user=false. Every HTTP
+  // response receives the same public result to prevent account enumeration.
+  await fetchImpl(endpoint, {
+    method: "POST",
+    headers: { apikey: publishableKey, "content-type": "application/json" },
+    body: JSON.stringify({ email: email.trim(), create_user: false }),
+  });
+  return { requestAccepted: true };
+}
 
-  const tokenUrl = new URL(`${base}/auth/v1/token`);
-  tokenUrl.searchParams.set("grant_type", "password");
-  let authResponse;
-  try {
-    authResponse = await fetchImpl(tokenUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: key },
-      body: JSON.stringify({ email: normalizedEmail, password: suppliedPassword }),
-      signal: AbortSignal.timeout(15000),
-    });
-  } catch {
-    throw new Error("auth_unavailable");
-  }
-  const session = await authResponse.json().catch(() => ({}));
-  if (!authResponse.ok || typeof session.access_token !== "string" || !session.access_token) {
-    // Do not reveal whether an email address exists.
-    throw new Error("credentials_invalid");
-  }
+export async function confirmDeletionWithAccessToken({ supabaseUrl, publishableKey, accessToken, deleteAccountUrl, fetchImpl = fetch }) {
+  if (typeof accessToken !== "string" || accessToken.length < 20) throw new Error("confirmation_expired");
+  const identity = await fetchImpl(new URL("/auth/v1/user", supabaseUrl), {
+    method: "GET",
+    headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}` },
+  });
+  if (!identity.ok) throw new Error("confirmation_expired");
 
-  let deletionResponse;
-  try {
-    deletionResponse = await fetchImpl(deleteAccountUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: key,
-        Authorization: `Bearer ${session.access_token}`,
-      },
-      body: "{}",
-      signal: AbortSignal.timeout(15000),
-    });
-  } catch {
-    throw new Error("delete_unavailable");
-  }
-  const result = await deletionResponse.json().catch(() => ({}));
-  if (deletionResponse.ok && result.deleted === true) return { deleted: true };
-  if (result.code === "protected_account") throw new Error("protected_account");
-  if (result.code === "invalid_session") throw new Error("credentials_invalid");
-  throw new Error("delete_failed");
+  const response = await fetchImpl(deleteAccountUrl, {
+    method: "POST",
+    headers: {
+      apikey: publishableKey,
+      Authorization: `Bearer ${accessToken}`,
+      "content-type": "application/json",
+    },
+    body: "{}",
+  });
+  const body = await response.json().catch(() => ({}));
+  if (response.status === 401 || response.status === 404) throw new Error("confirmation_expired");
+  if (!response.ok) throw new Error(body?.code === "protected_account" ? "protected_account" : "delete_failed");
+  if (body?.deleted !== true) throw new Error("delete_failed");
+  return { deleted: true };
 }
