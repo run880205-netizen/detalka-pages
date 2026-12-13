@@ -77,6 +77,7 @@ if (form) {
   const email = document.querySelector("#email");
   const password = document.querySelector("#password");
   const setStatus = (key, state) => {
+    status.hidden = false;
     status.dataset.statusKey = key;
     status.dataset.state = state;
     status.textContent = copy[currentLanguage][key];
@@ -109,6 +110,10 @@ if (form) {
       });
       email.value = "";
       password.value = "";
+      status.textContent = "";
+      delete status.dataset.statusKey;
+      delete status.dataset.state;
+      status.hidden = true;
       form.hidden = true;
       const successMessage = document.querySelector("#deletion-success");
       successMessage.textContent = copy[currentLanguage].deletionSuccess;
