@@ -81,6 +81,7 @@ test("privacy policy has seven structured sections per language with unique anch
     assert.match(block, /TLS 1\.2/);
     assert.match(block, /одноразов|one-time/i);
     assert.match(block, /знеособлен|обезлич|anonymi[sz]/i);
+    assert.match(block, /Deleted account/);
     assert.match(block, /автоматич|automatic/i);
   }
 });
