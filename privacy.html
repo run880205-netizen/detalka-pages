@@ -86,10 +86,10 @@
 
         <section class="policy-card policy-card-wide" id="uk-deletion" data-section="deletion" aria-labelledby="uk-deletion-title">
           <h2 id="uk-deletion-title">Видалення акаунта і записи замовлень</h2>
-          <p>Видалити акаунт можна в налаштуваннях застосунку або на <a href="index.html">зовнішній сторінці видалення</a>. На сайті потрібно ввести email, пов’язаний з акаунтом, і надіслати запит на видалення. Сторінка підтверджує отримання запиту, після чого розробник опрацьовує його.</p>
+          <p>Видалити акаунт можна в налаштуваннях застосунку або на <a href="index.html">зовнішній сторінці видалення</a>. На зовнішній сторінці введіть email і пароль акаунта, як під час звичайного входу. Supabase Auth перевіряє облікові дані, після чого сторінка викликає Edge Function delete-account: Auth-акаунт видаляється, а пов’язані персональні дані знеособлюються. Результат показується одразу.</p>
           <p><strong>Видаляється або очищається:</strong> Auth-акаунт і email; ім’я замінюється на службове значення «Deleted account»; телефон, населений пункт, адреса, дані відділення/поштомата й коментар очищаються; дані відправлень і ТТН, push-токени та внутрішні сповіщення видаляються. Не відправлені або невдалі повідомлення з черги також видаляються. Повідомлення, які вже були доставлені до Telegram або TurboSMS, можуть залишатися в цих сервісах за їхніми правилами.</p>
           <p><strong>Може залишитися в знеособленому вигляді:</strong> номер і дата замовлення, склад товарів, кількість, ціни, сума та статуси. Прямий зв’язок із видаленим акаунтом прибирається. Ці відомості зберігаються, коли цього вимагає закон або потрібно завершити розгляд претензії; технічні записи про факт відправлення повідомлень можуть залишатися без контактних даних.</p>
-          <p>Після видалення старий email більше не дає змоги увійти. Для подальшого користування застосунком можна створити новий акаунт.</p>
+          <p>Після успішного видалення: «Акаунт видалено, а пов’язані персональні дані знеособлено. Мінімальні відомості про замовлення можуть зберігатися лише відповідно до вимог закону.» Старий email більше не дає змоги увійти; для подальшого користування застосунком можна створити новий акаунт.</p>
         </section>
 
         <section class="policy-card policy-card-wide" id="uk-rights" data-section="rights" aria-labelledby="uk-rights-title">
@@ -149,10 +149,10 @@
 
         <section class="policy-card policy-card-wide" id="ru-deletion" data-section="deletion" aria-labelledby="ru-deletion-title">
           <h2 id="ru-deletion-title">Удаление аккаунта и записи заказов</h2>
-          <p>Удалить аккаунт можно в настройках приложения или на <a href="index.html">внешней странице удаления</a>. На сайте нужно ввести email, связанный с аккаунтом, и отправить запрос на удаление. Страница подтверждает получение запроса, после чего разработчик обрабатывает его.</p>
+          <p>Удалить аккаунт можно в настройках приложения или на <a href="index.html">внешней странице удаления</a>. На внешней странице введите email и пароль аккаунта, как при обычном входе. Supabase Auth проверяет данные, после чего страница вызывает Edge Function delete-account: Auth-аккаунт удаляется, а связанные персональные данные обезличиваются. Результат отображается сразу.</p>
           <p><strong>Удаляется или очищается:</strong> Auth-аккаунт и email; имя заменяется на служебное значение «Deleted account»; телефон, населённый пункт, адрес, данные отделения/почтомата и комментарий очищаются; данные отправлений и ТТН, push-токены и внутренние уведомления удаляются. Неотправленные или неуспешные сообщения из очереди также удаляются. Сообщения, уже доставленные в Telegram или TurboSMS, могут оставаться в этих сервисах по их правилам.</p>
           <p><strong>Может остаться в обезличенном виде:</strong> номер и дата заказа, состав товаров, количество, цены, сумма и статусы. Прямая связь с удалённым аккаунтом удаляется. Эти сведения сохраняются, когда этого требует закон или необходимо завершить рассмотрение претензии; технические записи о факте отправки сообщений могут оставаться без контактных данных.</p>
-          <p>После удаления старый email больше не позволяет войти. Для дальнейшего использования приложения можно создать новый аккаунт.</p>
+          <p>После успешного удаления: «Аккаунт удалён, связанные персональные данные обезличены. Минимальные сведения о заказах могут храниться только согласно требованиям закона.» Старый email больше не позволяет войти; для дальнейшего использования приложения можно создать новый аккаунт.</p>
         </section>
 
         <section class="policy-card policy-card-wide" id="ru-rights" data-section="rights" aria-labelledby="ru-rights-title">
@@ -212,10 +212,10 @@
 
         <section class="policy-card policy-card-wide" id="en-deletion" data-section="deletion" aria-labelledby="en-deletion-title">
           <h2 id="en-deletion-title">Account deletion and order records</h2>
-          <p>You can delete your account in the app settings or on the <a href="index.html">external account-deletion page</a>. On the website, enter the email address associated with your account and submit the deletion request. The page confirms when the request has been received. The request is then processed by the developer.</p>
+          <p>You can delete your account in the app settings or on the <a href="index.html">external account-deletion page</a>. On the external page, enter your account email and password as you would for a normal sign-in. Supabase Auth verifies the credentials, then the page calls the delete-account Edge Function: the Auth account is deleted and linked personal data is anonymized. The result is shown immediately.</p>
           <p><strong>Deleted or cleared:</strong> the Auth account and email; the name is replaced with “Deleted account”; phone, settlement, address, branch/parcel-locker details, and comment are cleared; shipment and tracking records, push tokens, and in-app notifications are deleted. Unsent or failed queued messages are also deleted. Messages already delivered to Telegram or TurboSMS may remain with those services under their own terms.</p>
           <p><strong>May be retained in anonymized form:</strong> order number and date, items, quantities, prices, total, and statuses. The direct link to the deleted account is removed. These details are retained where required by law or needed to resolve a claim; technical records showing message delivery may remain without contact details.</p>
-          <p>After deletion, the old email can no longer be used to sign in. You may create a new account to use the app again.</p>
+          <p>After successful deletion: “The account was deleted and linked personal data anonymized. Minimal order records may be retained only as legally required.” The old email can no longer be used to sign in; you may create a new account to use the app again.</p>
         </section>
 
         <section class="policy-card policy-card-wide" id="en-rights" data-section="rights" aria-labelledby="en-rights-title">
