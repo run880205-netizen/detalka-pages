@@ -96,3 +96,14 @@ test("site deletion flow does not use email OTP or create a manual request", asy
   assert.match(policy, /лист із посиланням не надсилається/);
   assert.match(policy, /no confirmation email link is sent/);
 });
+
+test("successful account deletion clears credentials and replaces the form with a confirmation", async () => {
+  const page = await readFile(new URL("./index.html", import.meta.url), "utf8");
+  const app = await readFile(new URL("./app.js", import.meta.url), "utf8");
+  assert.match(page, /id="deletion-success"[^>]*hidden[^>]*data-i18n="deletionSuccess"/);
+  assert.match(app, /email\.value = "";/);
+  assert.match(app, /password\.value = "";/);
+  assert.match(app, /form\.hidden = true;/);
+  assert.match(app, /successMessage\.hidden = false;/);
+  assert.match(app, /deletionSuccess:"Ваш аккаунт успешно удалён"/);
+});
