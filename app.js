@@ -51,14 +51,26 @@ const publishableKey = typeof config.supabasePublishableKey === "string" ? confi
 const deleteAccountUrl = typeof config.deleteAccountUrl === "string" ? config.deleteAccountUrl.trim() : "";
 const flowConfigured = /^https:\/\//.test(supabaseUrl) && publishableKey.startsWith("sb_publishable_") && /^https:\/\//.test(deleteAccountUrl);
 const page = document.body.dataset.page;
-const savedLanguage = localStorage.getItem("detalka-language");
-let currentLanguage = copy[savedLanguage] ? savedLanguage : (document.documentElement.lang || "uk");
+function readSavedLanguage() {
+  try {
+    const saved = localStorage.getItem("detalka-language");
+    if (copy[saved]) return saved;
+  } catch {
+    // Keep the page usable when browser storage is unavailable.
+  }
+  return copy[document.documentElement.lang] ? document.documentElement.lang : "uk";
+}
+let currentLanguage = readSavedLanguage();
 
 function setLanguage(language) {
   const strings = copy[language];
   if (!strings) return;
   currentLanguage = language;
-  localStorage.setItem("detalka-language", language);
+  try {
+    localStorage.setItem("detalka-language", language);
+  } catch {
+    // Language switching remains active for the current page.
+  }
   document.documentElement.lang = language;
   const pageTitle = page === "privacy" ? strings.policyTitle
     : page === "offer" ? strings.navOffer
